@@ -9,6 +9,10 @@ async function main() {
         logger.info('Starting AutoHotkey v2 MCP Server...');
         const server = new AutoHotkeyMcpServer();
         await server.start();
+        // Keep the process alive - MCP server runs in background
+        logger.info('Server started successfully, waiting for requests...');
+        // Wait indefinitely to keep the process running
+        await new Promise(() => {});
     }
     catch (error) {
         logger.error('Failed to start server:', error);
